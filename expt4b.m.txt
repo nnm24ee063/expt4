@@ -1,0 +1,30 @@
+% Leesha
+% NNM24EE063
+% 6/2/2026
+% A3
+% Analysis of first ordre system RL
+clc;
+clear all;
+close all;
+
+R=input('Enter the value Resistance= ');
+C=input('Enter the value of Capacitance=');
+V=input('Enter the DC supply Voltage=');
+num=[1]
+den=[R*C 1]
+s=tf('s')
+h=tf(num,den)
+step(h)
+tau=R*C; 
+t=0:tau/100:5*tau; 
+Io=V/R; 
+IC=Io.*(exp(-t./tau)); 
+figure
+plot(t,IC) 
+VC=V.*(1-exp(-t./tau)) 
+hold on 
+figure 
+plot(t,VC) 
+xlabel('Time (s)')
+ylabel('Voltage')
+title('R-C circuit')
